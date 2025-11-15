@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Ratu Adinda</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles background */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: float 20 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: clamp(20px, 5vw, 50px);
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            text-align: center;
+            animation: slideIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100px) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffc3a0 50%, #ff6b9d 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1.8em, 5vw, 3em);
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: shimmer 3s infinite, bounce 2s infinite;
+            letter-spacing: 1px;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .heart {
+            font-size: clamp(2em, 8vw, 4em);
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .message {
+            font-size: clamp(1em, 2.5vw, 1.2em);
+            color: white;
+            margin: 30px 0;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .button {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: clamp(12px, 2vw, 18px) clamp(15px, 3vw, 30px);
+            border-radius: 20px;
+            font-size: clamp(0.85em, 2vw, 1em);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .button:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: clamp(20px, 4vw, 35px);
+            border-radius: 25px;
+            margin-top: 25px;
+            animation: fadeInUp 0.6s ease-out;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-box h2, .content-box h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .reason-list {
+            display: grid;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .reason-item {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-left: 4px solid rgba(255, 107, 157, 0.8);
+            color: white;
+            font-weight: 400;
+            transition: all 0.3s;
+            animation: slideInLeft 0.5s;
+            cursor: pointer;
+        }
+
+        .reason-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .counter {
+            font-size: clamp(3em, 10vw, 5em);
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin: 25px 0;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: clamp(1em, 2.5vw, 1.3em);
+            font-weight: 600;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .compliment-box {
+            background: linear-gradient(135deg, rgba(255, 154, 158, 0.3) 0%, rgba(254, 207, 239, 0.3) 100%);
+            backdrop-filter: blur(15px);
+            padding: clamp(25px, 5vw, 40px);
+            border-radius: 25px;
+            font-size: clamp(1.1em, 3vw, 1.4em);
+            font-weight: 600;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.8); }
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .photo-item {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            filter: brightness(0.9);
+        }
+
+        .photo-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 45px rgba(255, 105, 180, 0.5);
+            filter: brightness(1.1);
+            z-index: 10;
+        }
+
+        .love-letter {
+            background: rgba(255, 248, 220, 0.2);
+            backdrop-filter: blur(15px);
+            padding: clamp(25px, 5vw, 40px);
+            border-radius: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            text-align: left;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            color: white;
+            line-height: 1.8;
+        }
+
+        .love-letter p {
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .promise-list {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .promise-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid rgba(255, 105, 180, 0.8);
+            padding-left: 20px;
+            color: white;
+            font-weight: 400;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .promise-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        .interactive-heart {
+            font-size: clamp(3em, 12vw, 6em);
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s;
+            filter: drop-shadow(0 0 30px rgba(255, 105, 180, 0.8));
+        }
+
+        .interactive-heart:hover {
+            transform: scale(1.4) rotate(20deg);
+        }
+
+        .emoji-rain {
+            position: fixed;
+            font-size: clamp(1.5em, 3vw, 2.5em);
+            animation: fall 4s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tooltip untuk instruksi */
+        .hint {
+            font-size: clamp(0.8em, 2vw, 0.9em);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Responsive typography */
+        p {
+            font-size: clamp(0.9em, 2vw, 1.1em);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation untuk foto */
+        .photo-item {
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 100%);
+            background-size: 200% 100%;
+            animation: shimmerBg 1.5s infinite;
+        }
+
+        @keyframes shimmerBg {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Mobile optimization */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 20px;
+            }
+            
+            .button-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === SLIDESHOW STYLES === */
+        #slideshow {
+            text-align: center;
+        }
+
+        #slideshow img {
+            animation: fadeIn 0.6s ease-in-out;
+            max-width: 90%;
+            width: auto;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.8em;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .slide-nav:hover {
+            background: rgba(255,255,255,0.5);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .close-slideshow {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2em;
+            color: white;
+            cursor: pointer;
+            background: rgba(255,0,0,0.6);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 5px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active, .dot:hover {
+            background-color: #ff6b9d;
+            box-shadow: 0 0 10px rgba(255,107,157,0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div id="particles"></div>
+
+    <div class="container">
+        <h1>Hai Sayangku Maniskuuuuu</h1>
+        <div class="heart" onclick="heartBounce(this)">❤️</div>
+        
+        <div class="message">
+            <p>Kamu adalah yang paling spesial di dunia ini!</p>
+            <p>Website ini dibuat khusus untuk kamu dengan sepenuh hati~</p>
+        </div>
+
+        <div class="button-grid">
+            <button class="button" onclick="showLove()"><span>Klik Aku!</span></button>
+            <button class="button" onclick="showReasons()"><span>Kenapa Sayang?</span></button>
+            <button class="button" onclick="showQuiz()"><span>Main Quiz!</span></button>
+            <button class="button" onclick="showCounter()"><span>Hari Bersama</span></button>
+            <button class="button" onclick="showCompliment()"><span>Pujian!</span></button>
+            <button class="button" onclick="showPhotos()"><span>Galeri Foto</span></button>
+            <button class="button" onclick="showLetter()"><span>Surat Cinta</span></button>
+            <button class="button" onclick="showPromise()"><span>Janji Aku</span></button>
+            <button class="button" onclick="showSlideshow()"><span>Momen Kita</span></button>
+        </div>
+        
+        <!-- Love Message -->
+        <div id="loveMessage" class="content-box hidden">
+            <h2>Aku Sayang Kamu Banget!</h2>
+            <p>Setiap hari bersamamu adalah hari terbaik! Kamu bikin hidup aku lebih berwarna dan penuh kebahagiaan!</p>
+            <p>Terima kasih sudah ada di hidup aku~</p>
+            <div class="interactive-heart" onclick="heartClicked()">❤️</div>
+            <p class="hint">(Klik hatinya!)</p>
+        </div>
+
+        <!-- Reasons -->
+        <div id="reasons" class="content-box hidden">
+            <h3>Alasan Kenapa Aku Sayang Kamu:</h3>
+            <div class="reason-list">
+                <div class="reason-item">Kamu selalu bikin aku tersenyum</div>
+                <div class="reason-item">Kamu cantik luar dalam</div>
+                <div class="reason-item">Kamu pengertian banget</div>
+                <div class="reason-item">Kamu bikin hari-hari aku lebih indah</div>
+                <div class="reason-item">Kamu adalah yang terbaik!</div>
+                <div class="reason-item">Senyummu bikin aku bahagia</div>
+                <div class="reason-item">Kamu selalu ada buat aku</div>
+                <div class="reason-item">Kamu satu-satunya!</div>
+                <div class="reason-item">Kamu sempurna apa adanya</div>
+                <div class="reason-item">Aku nggak bisa bayangin hidup tanpa kamu</div>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="content-box hidden">
+            <h3>Siapa yang paling cantik di dunia?</h3>
+            <div class="quiz-option" onclick="wrongAnswer(this)">Artis Korea</div>
+            <div class="quiz-option" onclick="wrongAnswer(this)">Model terkenal</div>
+            <div class="quiz-option" onclick="correctAnswer()">Ratu Adinda!</div>
+            <div class="quiz-option" onclick="wrongAnswer(this)">Yang lain</div>
+            <p class="hint">Psst... Ada satu jawaban yang benar!</p>
+        </div>
+
+        <!-- Counter -->
+        <div id="counter" class="content-box hidden">
+            <h3>Waktu Kita Bersama</h3>
+            <div class="date-badge">21 Juni 2025</div>
+            <div class="counter" id="daysCounter">0</div>
+            <p style="font-size: 1.2em; color: white;">Hari penuh kebahagiaan!</p>
+            <p class="hint">Setiap detik bersamamu sangat berharga</p>
+            <p style="margin-top: 15px; font-weight: 600; color: white;">Dan akan terus bertambah setiap hari!</p>
+        </div>
+
+        <!-- Compliment -->
+        <div id="compliment" class="content-box hidden">
+            <div class="compliment-box" id="complimentText">
+                Klik tombol lagi untuk pujian baru!
+            </div>
+        </div>
+
+        <!-- Photos -->
+        <div id="photos" class="content-box hidden">
+            <h3>Galeri Foto Ratu Adinda</h3>
+            <p class="hint">Cantik banget di setiap foto!</p>
+            <div class="photo-gallery">
+                <img src="dinda1.jpg" alt="Foto 1" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda2.jpg" alt="Foto 2" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda3.jpg" alt="Foto 3" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda4.jpg" alt="Foto 4" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda5.jpg" alt="Foto 5" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda6.jpg" alt="Foto 6" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda7.jpg" alt="Foto 7" class="photo-item" onclick="enlargePhoto(this)">
+                <img src="dinda8.jpg" alt="Foto 8" class="photo-item" onclick="enlargePhoto(this)">
+            </div>
+        </div>
+
+        <!-- Letter -->
+        <div id="letter" class="content-box hidden">
+            <div class="love-letter">
+                <h3 style="text-align: center; margin-bottom: 25px;">Surat Cinta Untuk Ratu Adinda</h3>
+                <p>Sayang,</p>
+                <p>Aku nggak pernah bisa nyangka kalau aku bisa seberuntung ini. Setiap hari bersamamu adalah hadiah yang paling berharga.</p>
+                <p>Kamu tahu nggak? Setiap kali aku liat senyum kamu, rasanya semua masalah langsung hilang. Kamu adalah sumber kebahagiaanku.</p>
+                <p>Terima kasih sudah mau jadi bagian dari hidup aku. Terima kasih sudah sabar sama aku. Terima kasih sudah ada.</p>
+                <p>Aku berjanji akan selalu ada buat kamu, dalam suka maupun duka. Aku akan selalu berusaha jadi yang terbaik buat kamu.</p>
+                <p style="text-align: right; margin-top: 35px; font-weight: 600;">
+                    Dengan cinta,<br>
+                    ❤️ Dhiya Ulhaq Pacar Dinda ❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- Promise -->
+        <div id="promise" class="content-box hidden">
+            <h3 style="text-align: center; margin-bottom: 25px;">Janji Aku Untuk Kamu</h3>
+            <div class="promise-list">
+                <div class="promise-item">Aku akan selalu sayang sama kamu</div>
+                <div class="promise-item">Aku akan berusaha untuk selalu ada buat kamu</div>
+                <div class="promise-item">Aku akan selalu berusaha bikin kamu bahagia</div>
+                <div class="promise-item">Aku akan selalu kasih yang terbaik buat kamu</div>
+                <div class="promise-item">Aku akan berusaha selalu dengerin kamu</div>
+                <div class="promise-item">Aku akan selalu support kamu</div>
+                <div class="promise-item">Aku akan selalu jaga kamu</div>
+                <div class="promise-item">Aku akan selalu cinta kamu selamanya</div>
+            </div>
+            <p style="text-align: center; margin-top: 25px; font-weight: 600; color: white;">
+                Ini bukan cuma janji, tapi komitmen dari hati ya sayanggg ❤️
+            </p>
+        </div>
+
+        <!-- === SLIDESHOW: Momen Kita === -->
+        <div id="slideshow" class="content-box hidden" style="position: relative; padding: 20px;">
+            <div style="position: relative; max-width: 600px; margin: 0 auto;">
+                <span class="close-slideshow" onclick="hideSlideshow()">×</span>
+
+                <div style="position: relative; width: 100%; overflow: hidden; border-radius: 20px;">
+                    <img id="slideImage" src="couple1.jpg" alt="Momen Kita" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 20px;">
+                </div>
+
+                <button class="slide-nav prev" onclick="changeSlide(-1)">❮</button>
+                <button class="slide-nav next" onclick="changeSlide(1)">❯</button>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <span class=" progressively dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 20px; color: white; font-size: 1.1em;">
+                Geser atau klik panah untuk ganti foto ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const emojis = ['❤️', '💕', '💖', '💗', '💝', '🌹', '⭐', '✨', '🌟', '💫', '🦋', '🌸', '💐'];
+        
+        const compliments = [
+            "Kamu cantik banget hari ini! 🌸",
+            "Senyummu adalah yang termanis! 😊",
+            "Kamu bikin hari aku sempurna! ✨",
+            "Kamu adalah keajaiban dalam hidupku! 🌟",
+            "Mata kamu indah banget! 👀💕",
+            "Kamu luar biasa! 🎀",
+            "Aku beruntung punya kamu! 💝",
+            "Kamu adalah yang terbaik! 👑",
+            "Kamu bikin dunia aku lebih cerah! 🌈",
+            "Aku sayang kamu selamanya! 💖",
+            "Kamu sempurna apa adanya! 💫",
+            "Kamu adalah inspirasiku! ✨",
+            "Kamu bikin aku jadi orang paling bahagia! 🥰",
+            "Ketawa kamu bikin aku meleleh! 😍",
+            "Kamu tuh manis banget ya! 🍭",
+            "Setiap hari bersamamu istimewa! 💝"
+        ];
+
+        // === SLIDESHOW DATA ===
+        const couplePhotos = [
+            "foto1.jpg",
+            "foto2.jpg",
+            "foto3.jpg",
+            "foto4.jpg"
+            // Ganti dengan nama foto kamu & pacar!
+        ];
+        let currentSlideIndex = 0;
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleEmojis = ['✨', '💫', '⭐', '🌟'];
+            
+            for(let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        function calculateDays() {
+            const startDate = new Date('2025-06-21');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        function createEmojiRain() {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji-rain';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => emoji.remove(), 5000);
+        }
+
+        function hideAll() {
+            document.querySelectorAll('.content-box').forEach(el => {
+                el.classList.add('hidden');
+            });
+        }
+
+        // === SEMUA FUNGSI ===
+        function showLove() {
+            hideAll();
+            document.getElementById('loveMessage').classList.remove('hidden');
+            for(let i = 0; i < 30; i++) setTimeout(() => createEmojiRain(), i * 100);
+        }
+
+        function showReasons() {
+            hideAll();
+            document.getElementById('reasons').classList.remove('hidden');
+            for(let i = 0; i < 25; i++) setTimeout(() => createEmojiRain(), i * 150);
+        }
+
+        function showQuiz() {
+            hideAll();
+            document.getElementById('quiz').classList.remove('hidden');
+        }
+
+        function wrongAnswer(el) {
+            el.style.background = 'rgba(255, 100, 100, 0.5)';
+            el.textContent = 'Salah! Coba lagi!';
+            setTimeout(() => location.reload(), 1500);
+        }
+
+        function correctAnswer() {
+            hideAll();
+            alert('BENAR SEKALI!\n\nRatu Adinda memang yang paling cantik!\n\nTidak ada yang bisa menandingi kecantikanmu!');
+            for(let i = 0; i < 50; i++) setTimeout(() => createEmojiRain(), i * 80);
+        }
+
+        function showCounter() {
+            hideAll();
+            document.getElementById('counter').classList.remove('hidden');
+            const days = calculateDays();
+            let current = 0;
+            const increment = days / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if(current >= days) { current = days; clearInterval(timer); }
+                document.getElementById('daysCounter').textContent = Math.floor(current);
+            }, 30);
+            for(let i = 0; i < 20; i++) setTimeout(() => createEmojiRain(), i * 150);
+        }
+
+        function showCompliment() {
+            hideAll();
+            const complimentDiv = document.getElementById('compliment');
+            complimentDiv.classList.remove('hidden');
+            const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+            document.getElementById('complimentText').textContent = randomCompliment;
+            for(let i = 0; i < 20; i++) setTimeout(() => createEmojiRain(), i * 120);
+        }
+
+        function showPhotos() {
+            hideAll();
+            document.getElementById('photos').classList.remove('hidden');
+            for(let i = 0; i < 25; i++) setTimeout(() => createEmojiRain(), i * 150);
+        }
+
+        function showLetter() {
+            hideAll();
+            document.getElementById('letter').classList.remove('hidden');
+            for(let i = 0; i < 30; i++) setTimeout(() => createEmojiRain(), i * 150);
+        }
+
+        function showPromise() {
+            hideAll();
+            document.getElementById('promise').classList.remove('hidden');
+            for(let i = 0; i < 35; i++) setTimeout(() => createEmojiRain(), i * 120);
+        }
+
+        function heartClicked() {
+            alert('Aku sayang kamu banget!\n\nKamu adalah segalanya buat aku!');
+            for(let i = 0; i < 40; i++) setTimeout(() => createEmojiRain(), i * 80);
+        }
+
+        function heartBounce(el) {
+            el.style.animation = 'none';
+            setTimeout(() => { el.style.animation = 'heartbeat 1.5s infinite'; }, 10);
+            createEmojiRain();
+        }
+
+        function enlargePhoto(img) {
+            if(img.src.includes('dinda')) {
+                alert('Cantik banget!\n\nKamu selalu photogenic di setiap angle!');
+                for(let i = 0; i < 25; i++) setTimeout(() => createEmojiRain(), i * 100);
+            }
+        }
+
+        // === SLIDESHOW FUNCTIONS FUNCTIONS ===
+        function showSlideshow() {
+            hideAll();
+            document.getElementById('slideshow').classList.remove('hidden');
+            showSlide(currentSlideIndex);
+            for(let i = 0; i < 30; i++) setTimeout(() => createEmojiRain(), i * 100);
+        }
+
+        function hideSlideshow() {
+            document.getElementById('slideshow').classList.add('hidden');
+        }
+
+        function showSlide(n) {
+            currentSlideIndex = (n + couplePhotos.length) % couplePhotos.length;
+            document.getElementById('slideImage').src = couplePhotos[currentSlideIndex];
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlideIndex);
+            });
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlideIndex + n);
+        }
+
+        function currentSlide(n) {
+            showSlide(n - 1);
+        }
+
+        // Touch swipe
+        let touchStartX = 0, touchEndX = 0;
+        document.getElementById('slideshow').addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        document.getElementById('slideshow').addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) changeSlide(1);
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        });
+
+        // Initialize
+        createParticles();
+        setInterval(createEmojiRain, 3000);
+        
+        document.querySelectorAll('.button').forEach(btn => {
+            btn.addEventListener('touchstart', function() { this.style.transform = 'scale(0.95)'; });
+            btn.addEventListener('touchend', function() { this.style.transform = ''; });
+        });
+    </script>
+</body>
+</html>
